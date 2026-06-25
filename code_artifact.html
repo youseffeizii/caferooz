@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منوی دیجیتال کافه روز</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Persian (Vazirmatn) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar for slider */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Active nav item indicator */
+        .active-tab {
+            background-color: #15803d !important; /* Green-700 */
+            color: #ffffff !important;
+            box-shadow: 0 4px 6px -1px rgba(21, 128, 61, 0.2);
+        }
+        /* Sticky Navigation Styling */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        /* Click feedback */
+        .tap-target:active {
+            transform: scale(0.96);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rooz: {
+                            light: '#dcfce7', // Green-100
+                            DEFAULT: '#15803d', // Green-700
+                            dark: '#14532d', // Green-900
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-rooz-light selection:text-rooz-dark bg-gray-200 overflow-x-hidden">
+
+    <!-- Mobile App Container Wrapper -->
+    <div class="w-full max-w-md mx-auto bg-[#f8fafc] min-h-screen relative shadow-2xl pb-24">
+
+        <!-- Header -->
+        <header class="bg-white shadow-sm pt-8 pb-6 relative overflow-hidden">
+            <!-- Decorative Background Pattern -->
+            <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#15803d_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            
+            <div class="container mx-auto px-5 relative z-10 flex justify-between items-center">
+                <div>
+                    <span class="bg-rooz-light text-rooz-dark text-[10px] font-bold px-2.5 py-1 rounded-full mb-2 inline-block">حس خوب یک روز نو</span>
+                    <h1 class="text-3xl font-black text-gray-800 tracking-tight flex items-center gap-2">
+                        کافه <span class="text-rooz">روز</span>
+                    </h1>
+                </div>
+                <div class="w-14 h-14 bg-rooz-light rounded-2xl flex items-center justify-center shadow-inner text-rooz rotate-3">
+                    <i class="fa-solid fa-mug-hot text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="container mx-auto px-5 mt-4 relative z-10">
+                <div class="relative">
+                    <input type="text" id="searchInput" oninput="searchMenu()" placeholder="جستجوی محصول..." class="w-full bg-gray-50 text-sm py-3 pr-11 pl-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rooz-light focus:border-rooz transition-all">
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sticky Category Navigation -->
+        <nav class="sticky-nav py-3 cursor-grab active:cursor-grabbing" id="categoryNav">
+            <div class="container mx-auto px-2">
+                <ul class="flex overflow-x-auto gap-2 pb-2 scrollbar-hide hide-scroll select-none touch-pan-x" style="scrollbar-width: none;">
+                    <!-- Links will be populated by JS -->
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="container mx-auto px-4 py-4" id="menuContainer">
+            <!-- Menu Sections will be populated by JS -->
+        </main>
+
+        <!-- Fixed Bottom Info Button -->
+        <div class="fixed bottom-0 max-w-md w-full bg-white border-t border-gray-100 px-5 py-4 flex items-center justify-between z-40 shadow-[0_-10px_20px_rgba(0,0,0,0.03)]">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <span class="text-xs font-bold text-gray-600">سفارش از طریق صندوق</span>
+            </div>
+            <button onclick="showInfoModal()" class="tap-target bg-rooz-light text-rooz-dark hover:bg-rooz hover:text-white py-2 px-4 rounded-xl transition-colors font-semibold text-sm flex items-center gap-2">
+                <i class="fa-solid fa-circle-info"></i>
+                اطلاعات کافه
+            </button>
+        </div>
+
+        <!-- Info Modal -->
+        <div id="infoModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm">
+            <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl transform scale-95 transition-transform duration-300" id="infoModalContent">
+                <div class="flex justify-between items-center mb-5">
+                    <h3 class="text-lg font-black text-gray-800">اطلاعات کافه روز</h3>
+                    <button onclick="hideInfoModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="space-y-4 text-sm">
+                    <div class="flex items-center gap-3 text-gray-600 bg-gray-50 p-3 rounded-xl">
+                        <i class="fa-solid fa-wifi text-rooz text-lg w-6 text-center"></i>
+                        <div>
+                            <p class="font-bold text-gray-800 text-xs mb-0.5">وای‌فای رایگان</p>
+                            <p class="text-gray-500 text-xs" dir="ltr">Pass: RoozCafe2024</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-600 bg-gray-50 p-3 rounded-xl">
+                        <i class="fa-brands fa-instagram text-rooz text-lg w-6 text-center"></i>
+                        <div>
+                            <p class="font-bold text-gray-800 text-xs mb-0.5">اینستاگرام</p>
+                            <p class="text-gray-500 text-xs" dir="ltr">@cafe.rooz</p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="hideInfoModal()" class="mt-6 w-full py-2.5 bg-rooz text-white rounded-xl hover:bg-rooz-dark transition-colors font-medium">
+                    بستن
+                </button>
+            </div>
+        </div>
+
+        <script>
+            // Default placeholder image for items without a specific picture
+            const defaultImg = 'https://placehold.co/150x150/dcfce7/15803d?text=Rooz';
+
+            // Menu Data parsed completely from the provided images
+            const menuData = [
+                {
+                    id: 'hot-bar',
+                    title: 'بار گرم',
+                    icon: 'fa-solid fa-mug-hot',
+                    items: [
+                        { name: 'اسپرسو دبل', description: '', price: '۱۱۰,۰۰۰', image: defaultImg },
+                        { name: 'اسپرسو سینگل', description: '', price: '۱۰۰,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/284' }, // Specific Image Map
+                        { name: 'آمریکانو', description: '', price: '۱۲۰,۰۰۰', image: defaultImg },
+                        { name: 'کورتادو', description: '', price: '۱۵۰,۰۰۰', image: defaultImg },
+                        { name: 'لاته', description: '', price: '۲۰۰,۰۰۰', image: defaultImg },
+                        { name: 'لاته طعم دار', description: '', price: '۲۳۰,۰۰۰', image: defaultImg },
+                        { name: 'کاپوچینو', description: '', price: '۲۱۰,۰۰۰', image: defaultImg },
+                        { name: 'کارامل ماکیاتو', description: '', price: '۲۳۰,۰۰۰', image: defaultImg },
+                        { name: 'موکا', description: '', price: '۲۳۰,۰۰۰', image: defaultImg },
+                        { name: 'ترک', description: '', price: '۱۹۰,۰۰۰', image: defaultImg },
+                        { name: 'یونانی', description: '', price: '۱۸۰,۰۰۰', image: defaultImg },
+                        { name: 'نسکافه', description: '', price: '۱۸۰,۰۰۰', image: defaultImg },
+                        { name: 'هات چاکلت', description: '', price: '۱۸۰,۰۰۰', image: defaultImg },
+                        { name: 'دارک چاکلت', description: '', price: '۲۰۰,۰۰۰', image: defaultImg },
+                        { name: 'وایت چاکلت', description: '', price: '۱۸۰,۰۰۰', image: defaultImg },
+                        { name: 'پین چاکلت', description: '', price: '۱۸۰,۰۰۰', image: defaultImg },
+                        { name: 'هات نوتلا', description: '', price: '۲۸۰,۰۰۰', image: defaultImg },
+                        { name: 'تیرامیسو چاکلت', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'چایی ماسالا', description: '', price: '۲۲۰,۰۰۰', image: defaultImg },
+                        { name: 'چایی کرک', description: '', price: '۲۲۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر عسل دارچین', description: '', price: '۱۷۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر کاکائو', description: '', price: '۱۷۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر زعفران پسته', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'کاپو طعم دار', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'اسپیرولینا', description: '', price: '۲۵۰,۰۰۰', image: defaultImg }
+                    ]
+                },
+                {
+                    id: 'cold-bar',
+                    title: 'بار سرد',
+                    icon: 'fa-solid fa-glass-water',
+                    items: [
+                        { name: 'آیس کافی', description: '', price: '۱۴۰,۰۰۰', image: defaultImg },
+                        { name: 'آیس آمریکانو', description: '', price: '۱۴۰,۰۰۰', image: defaultImg },
+                        { name: 'آیس لاته', description: '', price: '۲۱۵,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/289' }, // Using iced hazelnut image here
+                        { name: 'آیس کارامل', description: '', price: '۲۴۰,۰۰۰', image: defaultImg },
+                        { name: 'آیس موکا', description: '', price: '۲۴۰,۰۰۰', image: defaultImg },
+                        { name: 'آیس چاکلت', description: '', price: '۲۴۰,۰۰۰', image: defaultImg },
+                        { name: 'بلک کافئین', description: 'آب پرتقال، کارمل، اسپرسو دبل', price: '۳۰۰,۰۰۰', image: defaultImg },
+                        { name: 'آفوگاتو', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'هایپ اسپرسو', description: '', price: '۳۳۰,۰۰۰', image: defaultImg },
+                        { name: 'آیس ماچا', description: '', price: '۳۵۰,۰۰۰', image: defaultImg },
+                        { name: 'آیس بلو', description: '', price: '۲۴۰,۰۰۰', image: defaultImg },
+                        { name: 'آیس اسپیرولینا', description: '', price: '۲۵۰,۰۰۰', image: defaultImg }
+                    ]
+                },
+                {
+                    id: 'tea-herbal',
+                    title: 'چایی و دمنوش',
+                    icon: 'fa-solid fa-leaf',
+                    items: [
+                        { name: 'چایی ساده', description: '', price: '۸۰,۰۰۰', image: defaultImg },
+                        { name: 'چایی سبز', description: '', price: '۱۲۰,۰۰۰', image: defaultImg },
+                        { name: 'چایی کوهی', description: '', price: '۱۲۰,۰۰۰', image: defaultImg },
+                        { name: 'چایی ترش', description: '', price: '۱۴۰,۰۰۰', image: defaultImg },
+                        { name: 'چایی گل گاوزبان', description: '', price: '۱۴۰,۰۰۰', image: defaultImg },
+                        { name: 'بهارنارنج', description: '', price: '۱۴۰,۰۰۰', image: defaultImg },
+                        { name: 'سرماخوردگی', description: '', price: '۱۶۰,۰۰۰', image: defaultImg },
+                        { name: 'آرامبخش', description: '', price: '۱۶۰,۰۰۰', image: defaultImg },
+                        { name: 'چایی باقلوا', description: '', price: '۱۳۰,۰۰۰', image: defaultImg },
+                        { name: 'چایی لیمو', description: '', price: '۱۰۰,۰۰۰', image: defaultImg },
+                        { name: 'دمنوش ام . روز', description: 'گل گاوزبان، سنبل طیب، لیمو', price: '۱۵۰,۰۰۰', image: defaultImg }
+                    ]
+                },
+                {
+                    id: 'drinks',
+                    title: 'نوشیدنی‌ها',
+                    icon: 'fa-solid fa-martini-glass',
+                    items: [
+                        { name: 'شیرموز', description: '', price: '۱۹۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز مخصوص', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز پسته', description: '', price: '۲۷۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز بادام زمینی', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز خرما', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز بستنی', description: '', price: '۲۲۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر خرما', description: '', price: '۲۰۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز نوتلا', description: '', price: '۲۹۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز انبه', description: '', price: '۳۵۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز آناناس', description: '', price: '۳۸۰,۰۰۰', image: defaultImg },
+                        { name: 'شیرموز قهوه', description: '', price: '۲۷۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر پسته مخصوص', description: '', price: '۳۰۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر فندق مخصوص', description: '', price: '۳۲۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر پسته نوتلا', description: '', price: '۳۸۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر پسته انبه', description: '', price: '۴۲۰,۰۰۰', image: defaultImg },
+                        { name: 'شیر پسته آناناس', description: '', price: '۴۲۰,۰۰۰', image: defaultImg },
+                        { name: 'بلوهاوایی', description: 'آناناس، توت فرنگی، بلو کاراسو', price: '۳۲۰,۰۰۰', image: defaultImg },
+                        { name: 'رد موهیتو', description: 'لیمو، نعنا، توت فرنگی، انار، سودا', price: '۲۰۰,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/282' }, // Specific Image
+                        { name: 'موهیتو', description: 'لیمو، نعنا، سودا', price: '۲۰۰,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/282' }, // Specific Image
+                        { name: 'لیموناد', description: 'سیروپ لیمو، لیمو، سودا', price: '۲۰۰,۰۰۰', image: defaultImg },
+                        { name: 'بابل تی', description: 'به همراه تمامی آیتم های سرد', price: '۱۰۰,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/289' }, // Specific Image
+                        { name: 'انواع سیروپ', description: 'بلو کاراسو، فندق، کارامل، وانیل، نارگیل، شکلات، نوتلا، آیریش، توت فرنگی', price: '۳۵,۰۰۰', image: defaultImg }
+                    ]
+                },
+                {
+                    id: 'shake',
+                    title: 'شیک',
+                    icon: 'fa-solid fa-ice-cream',
+                    items: [
+                        { name: 'وانیل', description: '', price: '۳۵۰,۰۰۰', image: defaultImg },
+                        { name: 'شکلات', description: '', price: '۴۰۰,۰۰۰', image: defaultImg },
+                        { name: 'بادام زمینی', description: '', price: '۴۱۰,۰۰۰', image: defaultImg },
+                        { name: 'نوتلا', description: '', price: '۴۲۰,۰۰۰', image: defaultImg },
+                        { name: 'سوپرشیک نوتلا بادام زمینی', description: '', price: '۸۲۰,۰۰۰', image: defaultImg },
+                        { name: 'معجون', description: '', price: '۴۸۰,۰۰۰', image: defaultImg },
+                        { name: 'سوپرشیک معجون', description: '', price: '۸۳۰,۰۰۰', image: defaultImg },
+                        { name: 'نسکافه', description: '', price: '۴۰۰,۰۰۰', image: defaultImg },
+                        { name: 'قهوه', description: '', price: '۴۰۰,۰۰۰', image: defaultImg },
+                        { name: 'کیت کت', description: '', price: '۴۸۰,۰۰۰', image: defaultImg },
+                        { name: 'اسنیکرز', description: '', price: '۴۵۰,۰۰۰', image: defaultImg },
+                        { name: 'پسته', description: '', price: '۴۵۰,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/282' }, // Mapped to pistachio milk shake picture
+                        { name: 'موز شکلات', description: '', price: '۴۲۰,۰۰۰', image: defaultImg },
+                        { name: 'موز نوتلا', description: '', price: '۴۸۰,۰۰۰', image: defaultImg },
+                        { name: 'اورئو', description: '', price: '۴۲۰,۰۰۰', image: defaultImg },
+                        { name: 'انبه', description: '', price: '۴۹۰,۰۰۰', image: defaultImg },
+                        { name: 'توت فرنگی', description: '', price: '۴۲۰,۰۰۰', image: defaultImg }
+                    ]
+                },
+                {
+                    id: 'juice',
+                    title: 'آبمیوه',
+                    icon: 'fa-solid fa-lemon',
+                    items: [
+                        { name: 'آب هویج', description: '', price: '۱۴۰,۰۰۰', image: defaultImg },
+                        { name: 'آب هویج بستنی', description: '', price: '۱۹۰,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/284' }, // Specific Image
+                        { name: 'آب طالبی', description: '', price: '۱۶۰,۰۰۰', image: defaultImg },
+                        { name: 'طالبی بستنی', description: '', price: '۲۲۰,۰۰۰', image: defaultImg },
+                        { name: 'آب هندوانه', description: '', price: '۱۴۰,۰۰۰', image: defaultImg },
+                        { name: 'آب پرتقال', description: '', price: '۱۶۰,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/284' }, // Specific Image
+                        { name: 'آب سیب', description: '', price: '۱۹۰,۰۰۰', image: defaultImg },
+                        { name: 'زغال اخته', description: '', price: '۲۰۰,۰۰۰', image: defaultImg },
+                        { name: 'آب آلبالو', description: '', price: '۲۰۰,۰۰۰', image: defaultImg },
+                        { name: 'شاتوت', description: '', price: '۲۰۰,۰۰۰', image: defaultImg },
+                        { name: 'انار', description: '', price: '۲۳۰,۰۰۰', image: defaultImg },
+                        { name: 'انبه', description: '', price: '۳۹۰,۰۰۰', image: defaultImg },
+                        { name: 'آناناس', description: '', price: '۳۹۰,۰۰۰', image: defaultImg },
+                        { name: 'زرشک', description: '', price: '۲۰۰,۰۰۰', image: defaultImg },
+                        { name: 'آلو جنگلی', description: '', price: '۲۰۰,۰۰۰', image: defaultImg }
+                    ]
+                },
+                {
+                    id: 'mix',
+                    title: 'ترکیبی',
+                    icon: 'fa-solid fa-blender',
+                    items: [
+                        { name: 'سیب پرتقال', description: '', price: '۳۰۰,۰۰۰', image: defaultImg },
+                        { name: 'زغال اخته کرفس', description: '', price: '۲۸۰,۰۰۰', image: defaultImg },
+                        { name: 'زرشک آلبالو', description: '', price: '۲۸۰,۰۰۰', image: defaultImg },
+                        { name: 'زرشک انار', description: '', price: '۳۱۰,۰۰۰', image: defaultImg },
+                        { name: 'میکس ترش', description: '', price: '۳۲۰,۰۰۰', image: defaultImg },
+                        { name: 'انبه آناناس', description: '', price: '۳۸۰,۰۰۰', image: defaultImg },
+                        { name: 'طالبی هندوانه', description: '', price: '۲۹۰,۰۰۰', image: defaultImg },
+                        { name: 'شاتوت انبه', description: '', price: '۳۰۰,۰۰۰', image: defaultImg },
+                        { name: 'شاتوت آناناس', description: '', price: '۲۹۰,۰۰۰', image: defaultImg },
+                        { name: 'سیب کرفس', description: '', price: '۲۲۰,۰۰۰', image: defaultImg },
+                        { name: 'سیب موز', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'موز انبه', description: '', price: '۳۵۰,۰۰۰', image: defaultImg },
+                        { name: 'اندونزی', description: 'آب آناناس، آب پرتقال، پشن فروت', price: '۲۸۰,۰۰۰', image: defaultImg },
+                        { name: 'پینک', description: 'توت فرنگی، آب شاتوت', price: '۳۵۰,۰۰۰', image: defaultImg }
+                    ]
+                },
+                {
+                    id: 'majoon',
+                    title: 'معجون',
+                    icon: 'fa-solid fa-bowl-food',
+                    items: [
+                        { name: 'تک نفره', description: '', price: '۴۰۰,۰۰۰', image: defaultImg },
+                        { name: 'دو نفره', description: '', price: '۵۳۰,۰۰۰', image: defaultImg },
+                        { name: 'میکس معجون', description: '', price: '۵۵۰,۰۰۰', image: defaultImg },
+                        { name: 'معجون نوتلا', description: '', price: '۵۸۰,۰۰۰', image: defaultImg },
+                        { name: 'وافل مخصوص', description: '', price: '۵۹۰,۰۰۰', image: 'http://googleusercontent.com/image_generation_content/282' } // Specific Image
+                    ]
+                },
+                {
+                    id: 'breakfast',
+                    title: 'صبحانه',
+                    icon: 'fa-solid fa-egg',
+                    items: [
+                        { name: 'نیمرو', description: '', price: '۲۲۰,۰۰۰', image: defaultImg },
+                        { name: 'املت', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'سوسیس تخم مرغ', description: '', price: '۲۹۰,۰۰۰', image: defaultImg },
+                        { name: 'صبحانه انگلیسی', description: '', price: '۶۵۰,۰۰۰', image: defaultImg },
+                        { name: 'لوبیا', description: '', price: '۲۵۰,۰۰۰', image: defaultImg },
+                        { name: 'عدسی', description: '', price: '۲۴۰,۰۰۰', image: defaultImg },
+                        { name: 'پوره', description: '', price: '۲۲۰,۰۰۰', image: defaultImg }
+                    ]
+                }
+            ];
+
+            const navContainer = document.querySelector('#categoryNav ul');
+            const menuContainer = document.getElementById('menuContainer');
+            let isDraggingSlider = false;
+
+            // Generate the HTML for Categories and Menu Items
+            function renderMenu() {
+                navContainer.innerHTML = '';
+                menuContainer.innerHTML = '';
+
+                menuData.forEach((category, index) => {
+                    // Populate Category Navigation
+                    const isActive = index === 0 ? 'active-tab' : 'bg-white text-gray-500 shadow-sm border border-gray-100 hover:bg-gray-50';
+                    navContainer.innerHTML += `
+                        <li>
+                            <a href="#${category.id}" 
+                               class="category-link ${isActive} flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap tap-target">
+                                <i class="${category.icon} text-sm"></i>
+                                ${category.title}
+                            </a>
+                        </li>
+                    `;
+
+                    // Populate Menu Section
+                    let itemsHtml = '';
+                    category.items.forEach(item => {
+                        itemsHtml += `
+                            <div class="menu-item-card bg-white p-3.5 rounded-[20px] shadow-sm flex gap-4 mb-3 border border-gray-50 relative overflow-hidden tap-target">
+                                <!-- Image Thumbnail -->
+                                <div class="w-24 h-24 rounded-2xl overflow-hidden bg-rooz-light flex-shrink-0">
+                                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='${defaultImg}'">
+                                </div>
+                                <!-- Content Details -->
+                                <div class="flex-grow flex flex-col justify-center text-right">
+                                    <h4 class="font-bold text-sm text-gray-800">${item.name}</h4>
+                                    ${item.description ? `<p class="text-[11px] text-gray-400 mt-1 leading-snug">${item.description}</p>` : ''}
+                                    <div class="mt-2.5 flex items-end">
+                                        <span class="text-sm font-black text-rooz">${item.price} <span class="text-[10px] font-medium text-gray-400">تومان</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    menuContainer.innerHTML += `
+                        <section id="${category.id}" class="mb-8 scroll-mt-24">
+                            <div class="flex items-center gap-2.5 mb-4 px-1">
+                                <h3 class="text-lg font-black text-gray-800 flex items-center gap-2">
+                                    ${category.title}
+                                </h3>
+                                <div class="h-px bg-gray-200 flex-grow mt-1"></div>
+                            </div>
+                            <div class="grid grid-cols-1 gap-1">
+                                ${itemsHtml}
+                            </div>
+                        </section>
+                    `;
+                });
+            }
+
+            // ScrollSpy logic to highlight current category
+            function setupScrollSpy() {
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('.category-link');
+                
+                // Highlight active link on click and smooth scroll
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        if (isDraggingSlider) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            return;
+                        }
+                        e.preventDefault();
+                        
+                        navLinks.forEach(l => {
+                            l.classList.remove('active-tab');
+                            l.classList.add('bg-white', 'text-gray-500', 'shadow-sm', 'border', 'border-gray-100');
+                        });
+                        
+                        this.classList.add('active-tab');
+                        this.classList.remove('bg-white', 'text-gray-500', 'shadow-sm', 'border', 'border-gray-100');
+                        
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        
+                        if (targetSection) {
+                            const headerOffset = 90;
+                            const elementPosition = targetSection.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                            
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+
+                // Highlight active link on scroll
+                window.addEventListener('scroll', () => {
+                    let current = '';
+                    const scrollY = window.scrollY + 100;
+                    
+                    sections.forEach(section => {
+                        const sectionTop = section.offsetTop;
+                        const sectionHeight = section.clientHeight;
+                        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                            current = section.getAttribute('id');
+                        }
+                    });
+
+                    if (current) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active-tab');
+                            link.classList.add('bg-white', 'text-gray-500', 'shadow-sm', 'border', 'border-gray-100');
+                            if (link.getAttribute('href') === `#${current}`) {
+                                link.classList.add('active-tab');
+                                link.classList.remove('bg-white', 'text-gray-500', 'shadow-sm', 'border', 'border-gray-100');
+                                
+                                // Auto-scroll the slider container
+                                const linkParent = link.parentElement;
+                                const sliderContainer = document.querySelector('#categoryNav ul');
+                                sliderContainer.scrollTo({
+                                    left: linkParent.offsetLeft - (sliderContainer.offsetWidth / 2) + (linkParent.offsetWidth / 2),
+                                    behavior: 'smooth'
+                                });
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Filtering/Search functionality
+            function searchMenu() {
+                const input = document.getElementById('searchInput').value.trim();
+                const cards = document.querySelectorAll('.menu-item-card');
+                
+                cards.forEach(card => {
+                    const title = card.querySelector('h4').textContent;
+                    const desc = card.querySelector('p') ? card.querySelector('p').textContent : '';
+                    
+                    if (title.includes(input) || desc.includes(input)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Hide empty categories
+                const sections = document.querySelectorAll('section');
+                sections.forEach(section => {
+                    const visibleCards = Array.from(section.querySelectorAll('.menu-item-card')).filter(card => card.style.display !== 'none');
+                    if (visibleCards.length === 0) {
+                        section.style.display = 'none';
+                    } else {
+                        section.style.display = 'block';
+                    }
+                });
+            }
+
+            // Modal Interactions
+            const modal = document.getElementById('infoModal');
+            const modalContent = document.getElementById('infoModalContent');
+
+            function showInfoModal() {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }
+
+            function hideInfoModal() {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-100');
+                modalContent.classList.add('scale-95');
+            }
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideInfoModal();
+                }
+            });
+
+            // Slider drag mechanism for desktop browsers
+            function setupSliderDrag() {
+                const slider = document.querySelector('#categoryNav ul');
+                let isDown = false;
+
+                slider.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    isDraggingSlider = false;
+                });
+
+                slider.addEventListener('mouseleave', () => {
+                    isDown = false;
+                });
+
+                slider.addEventListener('mouseup', () => {
+                    isDown = false;
+                    setTimeout(() => { isDraggingSlider = false; }, 50);
+                });
+
+                slider.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    isDraggingSlider = true;
+                    slider.scrollBy({
+                        left: -e.movementX,
+                        behavior: 'auto'
+                    });
+                });
+            }
+
+            // Initialization on DOM Load
+            document.addEventListener('DOMContentLoaded', () => {
+                renderMenu();
+                setupScrollSpy();
+                setupSliderDrag();
+            });
+        </script>
+    </div> <!-- End of Mobile App Container -->
+</body>
+</html>
